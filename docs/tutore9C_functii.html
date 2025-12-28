@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutore AI Matematică - Liceul Pontica</title>
+    <style>
+        :root {
+            --primary-bg: #f0f4f8;
+            --accent-blue: #3498db;
+            --accent-green: #2ecc71;
+            --text-color: #2c3e50;
+            --white: #ffffff;
+            --soft-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        #game-container {
+            width: 90%;
+            max-width: 700px;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: var(--soft-shadow);
+            position: relative;
+            min-height: 450px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .screen { display: none; animation: fadeIn 0.5s ease; }
+        .active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { color: var(--accent-blue); text-align: center; font-size: 1.8rem; }
+        p { line-height: 1.6; font-size: 1.1rem; }
+
+        .btn {
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            display: block;
+            margin: 20px auto;
+            font-weight: bold;
+        }
+
+        .btn:hover { background: #2980b9; transform: scale(1.05); }
+
+        .btn-option {
+            background: #ecf0f1;
+            color: var(--text-color);
+            margin: 10px 0;
+            width: 100%;
+            text-align: left;
+            border-radius: 10px;
+        }
+
+        .btn-option:hover { background: #d6eaf8; }
+
+        .tutor-bubble {
+            background: #e1f5fe;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid var(--accent-blue);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .diagram-box {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 30px 0;
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .set {
+            border: 2px dashed #bdc3c7;
+            padding: 15px;
+            border-radius: 50px;
+            text-align: center;
+            min-width: 80px;
+        }
+
+        .arrow { font-size: 2rem; color: var(--accent-blue); }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .progress-bar {
+            position: absolute;
+            top: 20px;
+            left: 10%;
+            width: 80%;
+            height: 6px;
+            background: #eee;
+            border-radius: 3px;
+        }
+
+        #progress {
+            height: 100%;
+            background: var(--accent-green);
+            width: 10%;
+            border-radius: 3px;
+            transition: 0.5s;
+        }
+
+        .emoji-icon { font-size: 3rem; text-align: center; display: block; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <div id="game-container">
+        <div class="progress-bar"><div id="progress"></div></div>
+
+        <!-- ECRAN 1: START -->
+        <div class="screen active" id="s1">
+            <span class="emoji-icon">👋</span>
+            <h1>Salut, clasa a IX-a C!</h1>
+            <div class="tutor-bubble">
+                "Sunt asistentul tău virtual. Știu, matematica poate părea uneori un labirint, dar azi vom descurca împreună ițele 'funcțiilor'. Promit: fără stres și fără termeni complicați."
+            </div>
+            <button class="btn" onclick="next(2)">Hai să înțelegem funcțiile!</button>
+        </div>
+
+        <!-- ECRAN 2: INTUIȚIE (BATERIE) -->
+        <div class="screen" id="s2">
+            <h1>Exemplu: Bateria Telefonului 📱</h1>
+            <p>Gândește-te la încărcarea telefonului tău. Există o legătură simplă:</p>
+            <div class="tutor-bubble">
+                "Dacă îl lași în priză 30 de minute, bateria ajunge la 50%. Dacă îl lași 60 de minute, ajunge la 100%."
+            </div>
+            <p>Această legătură se numește <b>Funcție</b>. Introduci un timp, obții un procent de baterie.</p>
+            <div class="diagram-box">
+                <div class="set">Timp (min)</div>
+                <div class="arrow">➞</div>
+                <div class="set">Baterie (%)</div>
+            </div>
+            <button class="btn" onclick="next(3)">E clar, mergem mai departe!</button>
+        </div>
+
+        <!-- ECRAN 3: REGULA UNICITĂȚII -->
+        <div class="screen" id="s3">
+            <h1>O singură regulă de aur 🥇</h1>
+            <p>O funcție este o <b>regulă corectă</b>. Ce înseamnă asta?</p>
+            <div class="tutor-bubble">
+                "Imaginează-ți un automat de sucuri. Apeși pe butonul de 'Cola'. Ar fi ciudat să îți dea uneori Cola și alteori Fanta, nu-i așa?"
+            </div>
+            <p><b>Regula:</b> Pentru fiecare alegere (x), trebuie să primim un SINGUR rezultat (y).</p>
+            <button class="btn" onclick="next(4)">Am prins ideea!</button>
+        </div>
+
+        <!-- ECRAN 4: DOMENIU / CODOMENIU -->
+        <div class="screen" id="s4">
+            <h1>Numele "oficiale" 🏷️</h1>
+            <p>Să botezăm grupurile noastre, ca să vorbim ca niște matematicieni:</p>
+            <ul>
+                <li><b>Domeniu (A):</b> Multimea de unde plecăm (Ex: Butoanele automatului).</li>
+                <li><b>Codomeniu (B):</b> Multimea unde ajungem (Ex: Sucurile primite).</li>
+            </ul>
+            <div class="diagram-box">
+                <div class="set" style="border-color: #3498db;">A</div>
+                <div class="arrow">f</div>
+                <div class="set" style="border-color: #2ecc71;">B</div>
+            </div>
+            <button class="btn" onclick="next(5)">Să vedem numere!</button>
+        </div>
+
+        <!-- ECRAN 5: FUNCȚII NUMERICE -->
+        <div class="screen" id="s5">
+            <h1>La cumpărături 🛒</h1>
+            <p>Să zicem că un covrig costă 2 lei. Regula noastră este: <b>Prețul = 2 x numărul de covrigi</b>.</p>
+            <p>În matematică scriem scurt: <b style="color: #e67e22;">f(x) = 2x</b></p>
+            <div class="tutor-bubble">
+                "Dacă x este 3 (covrigi), atunci f(x) este 2 ori 3, adică 6 lei. Simplu, nu?"
+            </div>
+            <button class="btn" onclick="next(6)">Să exersăm puțin!</button>
+        </div>
+
+        <!-- ECRAN 6: QUIZ INTERACTIV -->
+        <div class="screen" id="s6">
+            <h1>Verificare rapidă ⚡</h1>
+            <p>Dacă avem regula <b>f(x) = x + 10</b>, cât crezi că va fi rezultatul pentru <b>x = 5</b>?</p>
+            <button class="btn btn-option" onclick="feedback(true, 'Bravo! 5 + 10 este într-adevăr 15. Ești pe drumul cel bun!')">A) 15</button>
+            <button class="btn btn-option" onclick="feedback(false, 'Aproape! Mai gândește-te: adunăm 10 la numărul 5. Cât obținem?')">B) 50</button>
+            <button class="btn btn-option" onclick="feedback(false, 'Nu chiar. Regula spune să adunăm 10 la x (care e 5).')">C) 5</button>
+            <div id="quiz-fb" class="feedback"></div>
+            <button class="btn" id="next-final" style="display:none;" onclick="next(7)">Spre final!</button>
+        </div>
+
+        <!-- ECRAN 7: FINAL -->
+        <div class="screen" id="s7">
+            <span class="emoji-icon">🎉</span>
+            <h1>Felicitări, clasa a IX-a C!</h1>
+            <p>Ai făcut primul pas în lumea funcțiilor. Iată ce să reții:</p>
+            <div class="tutor-bubble">
+                1. Funcția e o <b>legătură</b> între două lucruri.<br>
+                2. Un singur X dă <b>întotdeauna</b> un singur Y.<br>
+                3. Matematica e doar o limbă care descrie lumea din jur.
+            </div>
+            <p style="text-align:center; font-weight:bold;">Funcțiile nu sunt grele. Sunt reguli pe care le folosești deja!</p>
+            <button class="btn" style="background:var(--accent-green)" onclick="location.reload()">Reîncepe lecția</button>
+        </div>
+
+    </div>
+
+    <script>
+        function next(id) {
+            // Ascunde toate ecranele
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            // Afișează ecranul cerut
+            document.getElementById('s' + id).classList.add('active');
+            
+            // Update progres
+            let progress = (id / 7) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+        }
+
+        function feedback(isCorrect, msg) {
+            let fbDiv = document.getElementById('quiz-fb');
+            fbDiv.style.display = 'block';
+            fbDiv.innerHTML = msg;
+            
+            if(isCorrect) {
+                fbDiv.style.background = "#d4edda";
+                fbDiv.style.color = "#155724";
+                document.getElementById('next-final').style.display = 'block';
+            } else {
+                fbDiv.style.background = "#f8d7da";
+                fbDiv.style.color = "#721c24";
+            }
+        }
+    </script>
+</body>
+</html>
